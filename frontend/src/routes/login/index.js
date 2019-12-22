@@ -14,7 +14,7 @@ import { Link } from "preact-router/match";
 // UI Component
 import LoginForm from "../../components/forms/login";
 import Separator from "../../components/ui/separator";
-import Button from "../../components/ui/button";
+import { ButtonLink } from "../../components/ui/button";
 
 const Login = () => {
   useEffect(() => {
@@ -34,12 +34,13 @@ const Login = () => {
           <Separator />
           <LoginForm />
           <Separator text="Don't have an Account?" />
-          <Button
-            name="Join now. It's free!"
+          <ButtonLink
+            name="Create your own Account!"
             icon=":)"
-            design="secondary"
+            color="green"
             fullwidth={true}
-            onClick={() => alert("OK!")}
+            outline={true}
+            href="/register"
           />
         </div>
       </div>

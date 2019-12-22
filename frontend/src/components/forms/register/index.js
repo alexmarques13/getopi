@@ -1,42 +1,64 @@
 // Style
-import style from './style';
+import style from "./style";
+
+// Use state
+import { useState } from "preact/hooks";
 
 // Use store
-import useStoreon from 'storeon/preact';
+import useStoreon from "storeon/preact";
 
 // UI elements
-import Input from '../../ui/input';
+import Input from "../../ui/input";
+import { Button } from "../../ui/button";
+import Notify from "../../ui/notify";
 
 const RegisterForm = () => {
-	const { dispatch, registerEmail, registerName } = useStoreon(
-		'registerEmail',
-		'registerName'
-	);
+  const [showNotify, setShowNotify] = useState(false);
+  const { dispatch, registerEmail, registerName } = useStoreon(
+    "registerEmail",
+    "registerName"
+  );
 
-	return (
-		<form class={style.form}>
-			<Input
-				id="email"
-				label="E-mail"
-				type="email"
-				placeholder="E-mail"
-				value={registerEmail}
-				onInput={e => {
-					dispatch('register/pre-save/email', e.target.value);
-				}}
-			/>
-			<Input
-				id="name"
-				label="Name"
-				type="text"
-				placeholder="Name"
-				value={registerName}
-				onInput={e => {
-					dispatch('register/pre-save/name', e.target.value);
-				}}
-			/>
-		</form>
-	);
+  return (
+    <form class={style.form}>
+      {showNotify && (
+        <Notify
+          text="OK! This is info message!"
+          onClose={() => setShowNotify(false)}
+        />
+      )}
+      <Input
+        id="email"
+        label="Enter your E-mail"
+        type="email"
+        placeholder="e.g. mail@example.com"
+        value={registerEmail}
+        onInput={e => {
+          dispatch("register/pre-save/email", e.target.value);
+        }}
+      />
+      <Input
+        id="name"
+        label="Enter your Name"
+        type="text"
+        placeholder="e.g. John Smith"
+        value={registerName}
+        onInput={e => {
+          dispatch("register/pre-save/name", e.target.value);
+        }}
+      />
+      <div class={style.group}>
+        <div class={style.item}>
+          <Button
+            name="Create account"
+            color="green"
+            icon="&rarr;"
+            onClick={() => setShowNotify(true)}
+          />
+        </div>
+      </div>
+    </form>
+  );
 };
 
 export default RegisterForm;
